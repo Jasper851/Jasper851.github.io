@@ -2,26 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Jasper851</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      background: #fff;
-      color: #191a1c;
-    }
-    h1 {
-      margin: 0;
-      font: 600 clamp(2rem, 8vw, 5rem)/1.15 system-ui, sans-serif;
-      letter-spacing: -0.05em;
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="lake.js"></script>
+  <script defer src="home.js"></script>
 </head>
-<body>
-  <h1>Coming Soon</h1>
+<body id="top">
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="#top"><img src="logo.svg" width="38" height="38" alt=""><span id="brand"></span></a>
+    <nav><a href="#top" data-label="home"></a><a href="#projects" data-label="projects"></a></nav>
+    <div class="tools">
+      <button id="language"></button>
+      <button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <article class="intro">
+        <small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span id="location"></span></small>
+        <h1 id="name"></h1>
+        <p id="bio"></p>
+        <div class="contacts">
+          <button type="button" id="email" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          </button>
+          <a id="github" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.3c0 .32.22.69.83.58A12 12 0 0 0 12 .3Z"/></svg>
+          </a>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <div class="actions"><a href="#projects" class="primary"><span data-label="view"></span> ↓</a></div>
+      </article>
+      <div class="scene">
+        <canvas id="cloud" tabindex="0"></canvas>
+        <div id="comparison">
+          <div class="photo-panel"><img id="real-lake" alt="" src="weiming.jpg" draggable="false"></div>
+          <div class="divider"><span>‹ ›</span></div>
+          <input type="range" id="split" min="0" max="100" step="0.1" value="20">
+        </div>
+        <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.25 8.25 0 1 1 .8 6"/></svg></button>
+        <small><i></i><span data-label="cloud"></span></small>
+        <button id="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+      </div>
+    </section>
+    <section id="projects">
+      <h2 data-label="selected"></h2>
+      <div id="grid"></div>
+    </section>
+  </main>
+  <footer><span id="foot"></span><a href="lake-credits.html" target="_blank" rel="noopener" data-label="credits"></a><a href="#top" data-label="back"></a></footer>
+  <dialog><button id="close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg></button><div id="detail"></div></dialog>
 </body>
 </html>
